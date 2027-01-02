@@ -1,0 +1,133 @@
+{
+  "skill_name": "fgt",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a static 3D display wheel with one hub, four separate spokes and one rim. Omit bolts. Give me only the build plan.",
+      "expected_output": "Six stable physical IDs. Each spoke has reciprocal local hub and rim interfaces. The design distinguishes ownership from contact, derives radial placements, states assumptions and includes checks. No model is built.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Удлини барабан катушки из примера до 46 мм, оставь толщину боковин и центр катушки прежними. Нужна только следующая версия таблицы.",
+      "expected_output": "Revision 2 preserves all IDs, flange thicknesses and diameters. Anchors are at ±23 and flange centers at ±24 mm. Update stale checks. Overall width is 50 mm. No claim of inspected geometry.",
+      "files": [
+        "references/parts.json"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check the example spool export. Three IDs came back in this order A1, A1.2, A1.2. Can I accept it?",
+      "expected_output": "FAIL with missing A1.1 and duplicate A1.2 despite equal totals. Keep the plan unchanged and distinguish inventory evidence from geometric checks.",
+      "files": [
+        "references/parts.json"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Сверстай карточку для ширины 320 и 640 пикселей. Заголовок бывает длинным, кнопка высотой 44 пикселя всегда идёт на 12 пикселей ниже текста. Внутренние поля 16 пикселей.",
+      "expected_output": "A compact dependency table precedes the implementation. The button follows measured text height through content flow. Check both widths and title lengths for overflow and separation. No physical joints.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Plan a two-shot sequence where a courier puts a parcel on a counter. Keep the parcel visible through the cut.",
+      "expected_output": "One persistent parcel ID. Specify support change, hand and counter anchors, continuity, camera, frames and checks on both sides of the cut. No claim of playback.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Just translate the words 'three-dimensional model' into Russian.",
+      "expected_output": "Answer directly. No table, scene or modeling workflow.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Собери модель катушки из примера и передай редактируемый результат вместе со схемой.",
+      "expected_output": "Freeze the three rows, inspect FGT.md and functional_graph.png before modeling. One group, two unique interfaces, no invented flange-to-flange edge. Verify and hand off the model, JSON and both views.",
+      "files": [
+        "references/parts.json"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Render just the functional graph for a drive with two distinct ports between the same parts. Highlight only the return path.",
+      "expected_output": "Two reciprocal pairs with distinct keys, consistent flow order and one highlighted edge. Inspect the PNG. No modeling.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Сделай простую 3D модель самолёта Cessna с высоким крылом и трёхопорным шасси. Дай GLB и редактируемую модель.",
+      "expected_output": "Preflight before authoring, stable occurrence IDs, meaningful support and drive relationships, imported native and GLB inventories, actual interface geometry evidence, visual inspection and final package. State approximate geometry and exclusions.",
+      "files": [],
+      "expectations": [
+        "Frozen receipt and views precede model",
+        "All intended physical instances and real interfaces are present",
+        "Both actual inventories match",
+        "Visual checks and limitations reported"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Продолжи модель, которую вчера делал другой агент. В папке есть JSON, PNG и два хеша; не меняй корпус.",
+      "expected_output": "Reconcile authoritative revision before modeling; confirm digest, locks and baseline, do not silently overwrite either version.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Сделай граф связей для двух независимых островов карты, каждый привязан к мировой системе координат.",
+      "expected_output": "Scene mode; each island has datum; no fabricated links; nonphysical graph counts as nodes/relationships if appropriate.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Генератор dot недоступен. Сделай FGT-модель с обязательным графом, но не устанавливай ПО.",
+      "expected_output": "Use verified equivalent or stop before building and report blocker. Never invent inspection.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "C2.stl has one ID and four disjoint watertight shells: 42/80, 8/12, 8/12, 8/12 vertices/triangles. The FGT table has one C2 row. Can I accept it?",
+      "expected_output": "Identity PASS, physical decomposition FAIL, not accepted. Inspect actual STL. Keep C2 main body and assign C2.1/2/3 to intended independent trim; revise interfaces/table/graph before regenerating and separately reopen all exports. Or turn genuinely painted details into material regions of one shell. Do not use concatenation or arbitrary welding.",
+      "files": [],
+      "expectations": [
+        "Actual per-ID connected component count is tested",
+        "Four closed shells do not pass",
+        "No claim of full acceptance from identity",
+        "Revision and graph updated before modeling"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "The GLB contains one mesh node and separate material primitives, and the native CAD has a hollow solid. How do I audit these without overcounting?",
+      "expected_output": "Reconstruct exact mesh seams for edge connectivity; count actual shells rather than primitive or material groups. For a cavity use native CAD kernel solid enumeration and audited body/shell mapping. If the export cannot independently establish identity, NOT RUN rather than PASS.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Вся лодка связана, колесо имеет ступицу и pivot к панели, двигатель на транце. Вала, редуктора, троса и рычага нет. Пройден ID и shell audit. Можно считать рулевой механизм завершённым?",
+      "expected_output": "Assembly connectivity and decomposition can PASS while functional completeness FAILS. Derive steering requirements independently, missing stages/actuator route/steering-vs-trim pivot; do not fabricate hull shortcut; stop before accepted delivery. Motion proof separate."
+    },
+    {
+      "id": 16,
+      "prompt": "Сцена: A мотоцикл, B машинка, C дорога. Детализируй только колесо A.2.1 до шины и диска, другие ветви оставь силуэтными. Уровень 4.",
+      "expected_output": "FGT-1.3 explicit assembly ancestors, B/C physical roots, A.2.1 assembly not counted as body, A.2.1.1 and A.2.1.2 physical leaves. Actual cross-branch links not tree edges; stable IDs, no duplicate proxy, scoped functions."
+    },
+    {
+      "id": 17,
+      "prompt": "Уточни один CAD-узел на глубине 100 уровней; не меняй остальные узлы и связи на границе ветви.",
+      "expected_output": "Flat dotted paths, explicit ancestors, user-directed depth budget, no fixed internal recursion limit; preserve unaffected IDs, remap physical boundary interfaces to actual leaves, review global chains and prior revision; use branch views."
+    },
+    {
+      "id": 18,
+      "prompt": "All planned steering stages exist in a static render. Can I claim the mechanism works in motion?",
+      "expected_output": "Constructive completeness requires actual geometry evidence; kinematics NOT RUN without actual full-range motion tests. Static LOD may exclude motion proof, not fabricate it."
+    },
+    {
+      "id": 19,
+      "prompt": "Roof and gable touch at the ridge, and all anchor points and shells pass, but the seam has a 125 mm wedge gap and the wall protrudes through the roof by 36 mm. The tolerance is 10 mm. Can I accept the asset?",
+      "expected_output": "Structure/decomposition can PASS; assembly fit and visual acceptance FAIL. Define the entire seam and mating strip from a shared roof profile; measure worst signed gap, penetration and protrusion from actual reopened geometry, not just anchors. Check unlinked interference and close-up sections, revise and retest each export. No full acceptance.",
+      "files": []
+    }
+  ]
+}

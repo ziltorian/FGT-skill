@@ -1,0 +1,312 @@
+{
+  "schema": "FGT-1.3",
+  "revision": 1,
+  "source": "Synthetic regression; not original boat geometry",
+  "scope": "Declared test scope",
+  "units": "m",
+  "axes": "XYZ",
+  "lod": {
+    "max_depth": 2,
+    "goal": "fixture"
+  },
+  "parts": [
+    {
+      "id": "A",
+      "kind": "assembly",
+      "name": "Boat",
+      "function": "Boat",
+      "check": "Descendants cover the intended assembly"
+    },
+    {
+      "id": "A.1",
+      "kind": "physical",
+      "name": "Hull",
+      "function": "Hull",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2",
+          "type": "fixed",
+          "key": "dashboard_support",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        },
+        {
+          "to": "A.6",
+          "type": "fixed",
+          "key": "transom_support",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    },
+    {
+      "id": "A.2",
+      "kind": "physical",
+      "name": "Dashboard",
+      "function": "Dashboard",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.1",
+          "type": "fixed",
+          "key": "dashboard_support",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        },
+        {
+          "to": "A.5",
+          "type": "pivot",
+          "key": "wheel_bearing",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    },
+    {
+      "id": "A.3",
+      "kind": "physical",
+      "name": "Rim",
+      "function": "Rim",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.4",
+          "type": "fixed",
+          "key": "rim_spoke",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "steering",
+              "direction": [
+                "A.3",
+                "A.4"
+              ],
+              "mode": "transmit",
+              "action": "wheel torque through spoke"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.4",
+      "kind": "physical",
+      "name": "Spoke",
+      "function": "Spoke",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.3",
+          "type": "fixed",
+          "key": "rim_spoke",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "steering",
+              "direction": [
+                "A.3",
+                "A.4"
+              ],
+              "mode": "transmit",
+              "action": "wheel torque through spoke"
+            }
+          ]
+        },
+        {
+          "to": "A.5",
+          "type": "fixed",
+          "key": "spoke_hub",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "steering",
+              "direction": [
+                "A.4",
+                "A.5"
+              ],
+              "mode": "transmit",
+              "action": "spoke applies torque to hub"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.5",
+      "kind": "physical",
+      "name": "Hub",
+      "function": "Hub",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2",
+          "type": "pivot",
+          "key": "wheel_bearing",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        },
+        {
+          "to": "A.4",
+          "type": "fixed",
+          "key": "spoke_hub",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "steering",
+              "direction": [
+                "A.4",
+                "A.5"
+              ],
+              "mode": "transmit",
+              "action": "spoke applies torque to hub"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.6",
+      "kind": "physical",
+      "name": "Mount bracket",
+      "function": "Mount bracket",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.1",
+          "type": "fixed",
+          "key": "transom_support",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        },
+        {
+          "to": "A.7",
+          "type": "fixed",
+          "key": "engine_mount",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    },
+    {
+      "id": "A.7",
+      "kind": "physical",
+      "name": "Motor housing",
+      "function": "Motor housing",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.6",
+          "type": "fixed",
+          "key": "engine_mount",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        },
+        {
+          "to": "A.8",
+          "type": "pivot",
+          "key": "outboard_trim_axis",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    },
+    {
+      "id": "A.8",
+      "kind": "physical",
+      "name": "Lower motor unit",
+      "function": "Lower motor unit",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.7",
+          "type": "pivot",
+          "key": "outboard_trim_axis",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    }
+  ],
+  "functional_contract": {
+    "coverage_basis": "Test brief before decomposition",
+    "requirements": [
+      {
+        "id": "steering",
+        "intent": "Transmit steering input to steerable motor output",
+        "source": "Reported steering brief before graph",
+        "mode": "chain",
+        "domain": "control",
+        "input": "A.3",
+        "output": "A.8",
+        "required_stages": [
+          "rim",
+          "spoke",
+          "hub",
+          "shaft",
+          "gearbox",
+          "cable",
+          "rod",
+          "link",
+          "lever",
+          "steerable_output"
+        ],
+        "route": [
+          {
+            "part": "A.3",
+            "stages": [
+              "rim"
+            ]
+          },
+          {
+            "part": "A.4",
+            "stages": [
+              "spoke"
+            ]
+          },
+          {
+            "part": "A.5",
+            "stages": [
+              "hub"
+            ]
+          }
+        ],
+        "hops": [
+          {
+            "type": "fixed",
+            "key": "rim_spoke"
+          },
+          {
+            "type": "fixed",
+            "key": "spoke_hub"
+          }
+        ],
+        "constraints": [
+          {
+            "a": "A.6",
+            "b": "A.8",
+            "type": "pivot",
+            "key": "outboard_steering_axis",
+            "check": "Separate steering axis; differs from tilt"
+          }
+        ],
+        "acceptance": "Every intermediary and interface present; steering output separate from trim",
+        "kinematics": "not_modeled"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Functional Geometry Table"
+  short_description: "Plan and verify geometry through stable interfaces"
+  default_prompt: "Use $fgt to plan, build and verify a 3D asset with stable part IDs and shared anchors."

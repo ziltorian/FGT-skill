@@ -1,0 +1,39 @@
+[
+  {
+    "case": "wedge",
+    "decomposed": "PASS",
+    "identity": "PASS",
+    "max_deviations_mm": {
+      "gap": 125.0,
+      "penetration": 0,
+      "protrusion": 0
+    },
+    "assembly_fit": "FAIL"
+  },
+  {
+    "case": "wall",
+    "decomposed": "PASS",
+    "identity": "PASS",
+    "max_deviations_mm": {
+      "gap": 0,
+      "penetration": 216.316,
+      "protrusion": 36.316
+    },
+    "assembly_fit": "FAIL"
+  },
+  {
+    "case": "good",
+    "decomposed": "PASS",
+    "identity": "PASS",
+    "max_deviations_mm": {
+      "gap": 0,
+      "penetration": 0.0,
+      "protrusion": 0
+    },
+    "assembly_fit": "PASS",
+    "strict_preflight": {
+      "fit_plan": "PASS",
+      "actual_assembly_fit": "NOT RUN"
+    }
+  }
+]

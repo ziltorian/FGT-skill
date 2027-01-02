@@ -1,0 +1,27 @@
+{
+  "schema": "FGT-1.1",
+  "revision": 1,
+  "source": "Example pedestal, first design",
+  "scope": "Two ideal solids. No fasteners. Dimensions assumed.",
+  "units": "mm",
+  "axes": "Origin at base bottom center. X right, Y back, Z up.",
+  "retired": [],
+  "parts": [
+    {
+      "id": "A1",
+      "name": "Base",
+      "function": "Support the post on a flat surface",
+      "links": [{"to": "A1.1", "type": "seated", "anchor": [0, 0, 6], "tolerance": 0.05}],
+      "geometry": {"size": [80, 60, 6], "center": [0, 0, 3], "rotation_deg": [0, 0, 0]},
+      "check": "Bottom at Z=0 and top at Z=6 within 0.05 mm"
+    },
+    {
+      "id": "A1.1",
+      "name": "Post",
+      "function": "Provide an upright axis",
+      "links": [{"to": "A1", "type": "seated", "anchor": [0, 0, 6], "tolerance": 0.05}],
+      "geometry": {"diameter": 12, "height": 40, "axis": [0, 0, 1], "bottom": "A1 top center"},
+      "check": "Bottom gap to A1 at most 0.05 mm, no penetration"
+    }
+  ]
+}

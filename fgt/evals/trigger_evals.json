@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Сделай GLB модель деревянной пристани, с отдельными столбами и настилом.",
+    "should_trigger": true
+  },
+  {
+    "query": "Добавь шарнир к моему CAD-кронштейну и оставь крепёж неподвижным.",
+    "should_trigger": true
+  },
+  {
+    "query": "Составь функционально-геометрическую таблицу для катушки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Generate functional_graph.png for these drive components.",
+    "should_trigger": true
+  },
+  {
+    "query": "Переделай колесо машины, сохрани ось и посадочные точки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сделай карту из трёх островов с причалами и дорожками.",
+    "should_trigger": true
+  },
+  {
+    "query": "Animate a character picking up a parcel across the cut.",
+    "should_trigger": true
+  },
+  {
+    "query": "Create a responsive card where a button follows the wrapped title.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сдвинь объект на постере, не изменяя защищённую область и подпись.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit the exported assembly; two parts may have the same ID.",
+    "should_trigger": true
+  },
+  {
+    "query": "Переведи слово самолёт на английский.",
+    "should_trigger": false
+  },
+  {
+    "query": "Что такое GLB и чем отличается от FBX?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сконвертируй модель в STL без изменения геометрии.",
+    "should_trigger": false
+  },
+  {
+    "query": "Замени в заголовке карточки слово Открыть на Начать.",
+    "should_trigger": false
+  },
+  {
+    "query": "Какие 3D редакторы доступны на Linux?",
+    "should_trigger": false
+  },
+  {
+    "query": "Объясни принципы аэродинамики высокого крыла.",
+    "should_trigger": false
+  },
+  {
+    "query": "Напиши текстовое описание лодки для каталога.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сделай копию PNG в JPEG без правок.",
+    "should_trigger": false
+  },
+  {
+    "query": "Подсчитай количество строк в CSV.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use FGT to make a plan only for a single simple cube.",
+    "should_trigger": true
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "schema": "FGT-1.2",
+  "revision": 1,
+  "source": "Original static spool example. Dimensions and tolerances are design assumptions.",
+  "scope": "One assembly of three solid cylinders at 1:1. No bore, thread or hardware. Centers and anchors derived from drum length and flange thickness.",
+  "units": "mm",
+  "axes": "World origin at drum center. X right, Y back, Z up. All cylinder axes parallel to X.",
+  "groups": {"A": "Spool"},
+  "retired": [],
+  "parts": [
+    {
+      "id": "A1", "name": "Drum",
+      "function": "Provide a winding surface in matte blue.",
+      "links": [
+        {"to": "A1.1", "type": "fixed", "anchor": [-20, 0, 0], "tolerance": 0.01},
+        {"to": "A1.2", "type": "fixed", "anchor": [20, 0, 0], "tolerance": 0.01}
+      ],
+      "geometry": {"shape": "cylinder", "axis": [1, 0, 0], "diameter": 20, "length": 40, "center": [0, 0, 0]},
+      "check": "End planes at X = -20 and +20 within 0.01 mm. Diameter 20 within 0.01 mm."
+    },
+    {
+      "id": "A1.1", "name": "Left flange",
+      "function": "Retain windings at the negative X end. Matte white.",
+      "links": [{"to": "A1", "type": "fixed", "anchor": [-20, 0, 0], "tolerance": 0.01}],
+      "geometry": {"shape": "cylinder", "axis": [1, 0, 0], "diameter": 36, "length": 2, "center": [-21, 0, 0]},
+      "check": "Inner face seats on the left drum end. Gap and axis offset each at most 0.01 mm. No penetration."
+    },
+    {
+      "id": "A1.2", "name": "Right flange",
+      "function": "Retain windings at the positive X end. Matte white.",
+      "links": [{"to": "A1", "type": "fixed", "anchor": [20, 0, 0], "tolerance": 0.01}],
+      "geometry": {"shape": "cylinder", "axis": [1, 0, 0], "diameter": 36, "length": 2, "center": [21, 0, 0]},
+      "check": "Inner face seats on the right drum end. Gap and axis offset each at most 0.01 mm. No penetration."
+    }
+  ]
+}

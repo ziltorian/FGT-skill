@@ -1,0 +1,347 @@
+{
+  "schema": "FGT-1.3",
+  "revision": 1,
+  "source": "FGT-1.3 illustrative ownership and load-path planning example",
+  "scope": "Static scene fragment; not a full motorcycle design. Four-level maximum, deliberately uneven branches.",
+  "units": "m",
+  "axes": "XYZ",
+  "lod": {
+    "max_depth": 4,
+    "goal": "Visual scene, maximum four levels; deepen chosen branches later."
+  },
+  "parts": [
+    {
+      "id": "A",
+      "kind": "assembly",
+      "name": "Motorcycle",
+      "function": "Motorcycle",
+      "check": "Descendants cover the intended assembly"
+    },
+    {
+      "id": "A.1",
+      "kind": "physical",
+      "name": "Body/chassis proxy",
+      "function": "Body/chassis proxy",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2.2",
+          "type": "fixed",
+          "key": "axle_mount",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.1",
+                "A.2.2"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.2",
+      "kind": "assembly",
+      "name": "Running gear",
+      "function": "Running gear",
+      "check": "Descendants cover the intended assembly"
+    },
+    {
+      "id": "A.2.1",
+      "kind": "assembly",
+      "name": "Wheel",
+      "function": "Wheel",
+      "check": "Descendants cover the intended assembly"
+    },
+    {
+      "id": "A.2.1.1",
+      "kind": "physical",
+      "name": "Tyre",
+      "function": "Tyre",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2.1.2",
+          "type": "seated",
+          "key": "tyre_rim",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.1.2",
+                "A.2.1.1"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        },
+        {
+          "to": "C",
+          "type": "seated",
+          "key": "tyre_road",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.1.1",
+                "C"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.2.1.2",
+      "kind": "physical",
+      "name": "Cast rim",
+      "function": "Cast rim",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2.2",
+          "type": "seated",
+          "key": "rim_axle",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.2",
+                "A.2.1.2"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        },
+        {
+          "to": "A.2.1.1",
+          "type": "seated",
+          "key": "tyre_rim",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.1.2",
+                "A.2.1.1"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A.2.2",
+      "kind": "physical",
+      "name": "Axle",
+      "function": "Axle",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.1",
+          "type": "fixed",
+          "key": "axle_mount",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.1",
+                "A.2.2"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        },
+        {
+          "to": "A.2.1.2",
+          "type": "seated",
+          "key": "rim_axle",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.2",
+                "A.2.1.2"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "kind": "physical",
+      "name": "Car silhouette proxy",
+      "function": "Car silhouette proxy",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "C",
+          "type": "seated",
+          "key": "car_road",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "kind": "physical",
+      "name": "Road",
+      "function": "Road",
+      "geometry": {
+        "shape": "fixture"
+      },
+      "check": "Inspect actual local geometry",
+      "links": [
+        {
+          "to": "A.2.1.1",
+          "type": "seated",
+          "key": "tyre_road",
+          "rule": "Synthetic local interface for structural regression, not measurement",
+          "functional_transfers": [
+            {
+              "requirement": "load_path",
+              "direction": [
+                "A.2.1.1",
+                "C"
+              ],
+              "mode": "support",
+              "action": "Static load transfer at local contact"
+            }
+          ]
+        },
+        {
+          "to": "B",
+          "type": "seated",
+          "key": "car_road",
+          "rule": "Synthetic local interface for structural regression, not measurement"
+        }
+      ]
+    }
+  ],
+  "functional_contract": {
+    "coverage_basis": "Test brief before decomposition",
+    "requirements": [
+      {
+        "id": "load_path",
+        "intent": "Show static motorcycle support through wheel to road",
+        "source": "Example scene brief",
+        "mode": "chain",
+        "domain": "load",
+        "input": "A.1",
+        "output": "C",
+        "required_stages": [
+          "chassis",
+          "axle",
+          "rim",
+          "tyre",
+          "ground"
+        ],
+        "route": [
+          {
+            "part": "A.1",
+            "stages": [
+              "chassis"
+            ]
+          },
+          {
+            "part": "A.2.2",
+            "stages": [
+              "axle"
+            ]
+          },
+          {
+            "part": "A.2.1.2",
+            "stages": [
+              "rim"
+            ]
+          },
+          {
+            "part": "A.2.1.1",
+            "stages": [
+              "tyre"
+            ]
+          },
+          {
+            "part": "C",
+            "stages": [
+              "ground"
+            ]
+          }
+        ],
+        "hops": [
+          {
+            "type": "fixed",
+            "key": "axle_mount"
+          },
+          {
+            "type": "seated",
+            "key": "rim_axle"
+          },
+          {
+            "type": "seated",
+            "key": "tyre_rim"
+          },
+          {
+            "type": "seated",
+            "key": "tyre_road"
+          }
+        ],
+        "constraints": [],
+        "acceptance": "Inspect all local contacts and ground support in actual model",
+        "kinematics": "not_applicable"
+      },
+      {
+        "id": "car_shape",
+        "intent": "Car silhouette only",
+        "source": "Example scene brief",
+        "mode": "local",
+        "parts": [
+          "B"
+        ],
+        "acceptance": "Recognizable far-view car proxy"
+      },
+      {
+        "id": "powertrain",
+        "intent": "Internal engine and wheel bearing construction",
+        "source": "Example LOD scope",
+        "mode": "excluded",
+        "scope_reason": "Far/mid-view static scene; not represented",
+        "scope_authority": "Example explicitly limits asset to this visual LOD"
+      }
+    ]
+  }
+}

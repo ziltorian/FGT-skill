@@ -1,0 +1,24 @@
+# Graph, checks and delivery
+
+## Preflight views and tools
+
+Run the [preparation helper](../scripts/prepare_3d.py) with absolute paths and unused destination. It calls the [checker](../scripts/check_3d_table.py) and [renderer](../scripts/render_3d_fgt.py); Python 3.10+ and Graphviz dot suffice, no Python graph package. Record dot version/font in receipt. Add `--scene` consistently on prepare and check for separately anchored islands. For physical work use `--require-fit`; review the planned fit regions before modeling.
+
+- `FGT.md`: six columns, project, revision, digest, units/axes, scope/assumptions, shots if applicable; JSON is editable authority.
+- `functional_graph.png`: project/revision/hash prefix (12 digits), physical part and unique interface counts. One labeled node per ID/name; colored/named functional groups; one edge per reciprocal pair/type/key, preserve cross-group links, cycles, parallel contacts and actual flow. World references/helpers excluded from totals. Highlight critical chains; use actual flow arrows, not invented ancestry edges. Single part still has a node; camera-only graph can show shots with zero physical parts. For nonphysical graphs set `inventory_kind: "nodes"`.
+- `hierarchy.md`: all rows, parent, depth, kind; separate ownership view. `functional_routes.md`: requirement register, required stages, mapped route/hops/constraints/exclusions and declared plan status.
+- `freeze.json`: digest + schema/revision, counts, scene mode, font and dot version. It proves preparation, not inspection.
+
+Open all views before building; independently check the functional register against the brief, trace each actual transfer chain (not general graph reachability) and role. Plan PASS is not actual functional completeness. Trace paths against brief; verify IDs/labels, edges, totals, direction, highlights, legibility and clipping. Add detail views for dense graphs. Correct source (or renderer if layout-only error), regenerate and inspect. Log inspection and last completed gate separately. After context reset verify digest before resuming. If no equivalent renderer, stop before 3D authoring.
+
+Keep shared Graphviz style: LR, rounded pastel groups, ID above name, blue-grey links and orange visual highlights and green directed functional transfers (exact requirement and direction labels). Use same renderer, stable input order. `language: "ru"` localizes headings; names/checks in recipient's language. DejaVu Sans with recognized missing-font fallback to Segoe UI/Arial/Sans; inspect after fallback. Check topology and legibility across hosts, not PNG byte equality. A screenshot, ownership tree or manually arranged diagram is not equivalent.
+
+## Check before and after
+
+For partitioned tables validate resolved view and each source hash. Check planned vs actual IDs with independent inventory from reopened native source and every reimported export; preserve duplicates/unknowns, exclude only known helpers. Run the mandatory [geometry decomposition gate](geometry-audit.md) on each actual reopened source and export. Identity PASS cannot certify physical count. Check connected bodies/shells per ID and declared axes, units, interfaces, unexpected interference and excess penetration at declared contacts. Run the separate mandatory [assembly fit and visual acceptance gate](assembly-fit.md) on every actual reopened artifact. Measure the full intended region, including worst signed gaps, unwanted penetration/protrusion and interference of unlinked parts; point proximity and bounding boxes alone cannot establish fit. Run [functional completeness audit](functional-completeness.md) on actual artifacts and preserve distinct functional and kinematic statuses. Check materials, silhouette, risky regions close up, relevant alternate views, motion and target application. A point or static alignment cannot establish fit/kinematics; ID comparison cannot establish geometry. In flattened images audit visual regions and disclose identity limits.
+
+For each revision record PASS/FAIL/NOT RUN with evidence, measurements and limitations. An incomplete/timed-out test run is NOT RUN (or FAIL if a defect was observed), irrespective of a partial OK line; visual FAIL overrides automated checks for delivery. If no geometry tool, mark geometric tests NOT RUN. Preserve old revisions and receipts.
+
+## Deliver together
+
+Return requested model/export, canonical JSON with editable source, FGT.md, functional graph PNG, hierarchy and functional routes views, verification record and per-artifact geometry/fit/functional evidence and audit reports. Link files directly if recipient cannot open project path. For render-only/animation accompany output with views without distributing unrequested master. Reopen package; check actual inventory, interfaces, JSON, table rows, graph digest; remove stale views. Explicitly disclose missing/unverified items. Respect requested restrictions.
